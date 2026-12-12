@@ -1,0 +1,1144 @@
+/* ==========================================================================
+   MEL BEAUTY — Melissa Dias | Haute-Couture Editorial Stylesheet (φ = 1.618)
+   ========================================================================== */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: clip;
+}
+
+body {
+  margin: 0;
+  background: var(--bg-obsidian);
+  color: var(--ink-alabaster);
+  font-family: var(--font-sans);
+  font-size: var(--fs-body);
+  line-height: 1.65;
+  overflow-x: clip;
+}
+
+img,
+video {
+  display: block;
+  max-width: 100%;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button {
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+}
+
+section[id] {
+  scroll-margin-top: 84px;
+}
+
+:focus-visible {
+  outline: 1.5px solid var(--champagne);
+  outline-offset: 3px;
+}
+
+.container {
+  width: 100%;
+  max-width: var(--container);
+  margin: 0 auto;
+  padding: 0 32px;
+}
+
+/* ==========================================================================
+   1. MINIMAL MONOCHROME SVG LOADER (EXACT MEL BEAUTY — MELISSA DIAS)
+   ========================================================================== */
+
+.mel-loader {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  background: var(--bg-obsidian);
+  padding: 2rem;
+  opacity: 1;
+  visibility: visible;
+  transition: opacity 0.8s var(--ease), transform 0.8s var(--ease), visibility 0.8s var(--ease);
+}
+
+.mel-loader.is-hidden {
+  opacity: 0;
+  transform: translateY(-10px);
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.mel-loader-stage {
+  width: 100%;
+  max-width: 420px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.mel-logo-svg {
+  width: 100%;
+  height: auto;
+  display: block;
+  overflow: visible;
+}
+
+.mel-part-m { opacity: 0; animation: melMonogramReveal 0.95s var(--ease) 0.05s forwards; }
+.mel-part-e-top { opacity: 0; animation: melClipLTR 0.85s var(--ease) 0.18s forwards; }
+.mel-part-e-bottom { opacity: 0; animation: melClipLTR 0.85s var(--ease) 0.26s forwards; }
+.mel-part-l-top { opacity: 0; animation: melMonogramReveal 0.85s var(--ease) 0.32s forwards; }
+.mel-part-l-bottom { opacity: 0; animation: melMonogramReveal 0.85s var(--ease) 0.38s forwards; }
+.mel-sparkle-line { stroke-dasharray: 64; stroke-dashoffset: 64; opacity: 0; animation: melDraw 0.7s var(--ease) 0.42s forwards; }
+.mel-sparkle-star { opacity: 0; transform-box: fill-box; transform-origin: center; animation: melStarIn 0.7s var(--ease) 0.54s forwards, melBreathe 3s ease-in-out 1.3s infinite; }
+.mel-word-beauty { opacity: 0; animation: melFadeUp 0.8s var(--ease) 0.58s forwards; }
+.mel-sub-line-left, .mel-sub-line-right { opacity: 0; stroke-dasharray: 68; stroke-dashoffset: 68; animation: melDraw 0.7s var(--ease) 0.72s forwards; }
+.mel-word-sub { opacity: 0; animation: melFade 0.75s var(--ease) 0.78s forwards; }
+
+.mel-progress-wrap {
+  width: 100%;
+  max-width: 220px;
+  margin-top: 2.25rem;
+}
+
+.mel-progress-track {
+  width: 100%;
+  height: 1px;
+  background: rgba(255, 255, 255, 0.14);
+  overflow: hidden;
+}
+
+.mel-progress-bar {
+  width: 100%;
+  height: 100%;
+  background: var(--ink-alabaster);
+  transform-origin: left center;
+  transform: scaleX(0);
+}
+
+@keyframes melMonogramReveal {
+  from { opacity: 0; transform: translateY(6px); clip-path: inset(0 0 18% 0); }
+  to { opacity: 1; transform: translateY(0); clip-path: inset(0 0 0 0); }
+}
+@keyframes melClipLTR {
+  from { opacity: 0; transform: translateY(3px); clip-path: inset(0 100% 0 0); }
+  to { opacity: 1; transform: translateY(0); clip-path: inset(0 0 0 0); }
+}
+@keyframes melDraw {
+  0% { opacity: 0; stroke-dashoffset: 68; }
+  20% { opacity: 1; }
+  100% { opacity: 1; stroke-dashoffset: 0; }
+}
+@keyframes melStarIn {
+  from { opacity: 0; transform: scale(0.86); }
+  to { opacity: 1; transform: scale(1); }
+}
+@keyframes melBreathe {
+  0%, 100% { opacity: 1; transform: scale(1.02); }
+  50% { opacity: 0.78; transform: scale(0.92); }
+}
+@keyframes melFadeUp {
+  from { opacity: 0; transform: translateY(4px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes melFade {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+/* ==========================================================================
+   2. EDITORIAL HEADER (Transparent -> Frosted Obsidian on Scroll)
+   ========================================================================== */
+
+.site-header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 100;
+  padding: 22px 0;
+  border-bottom: 1px solid transparent;
+  transition: background 0.35s var(--ease), padding 0.35s var(--ease), border-color 0.35s var(--ease);
+}
+
+.site-header.is-scrolled {
+  background: rgba(10, 10, 10, 0.88);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  padding: 14px 0;
+  border-bottom-color: var(--line-dark);
+}
+
+.header-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+}
+
+.brand-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.brand-mono {
+  font-family: var(--font-display);
+  font-size: 23px;
+  font-weight: 500;
+  letter-spacing: 0.18em;
+  color: var(--ink-white);
+}
+
+.brand-sep {
+  width: 1px;
+  height: 14px;
+  background: var(--line-dark-strong);
+}
+
+.brand-sub {
+  font-size: 10px;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: var(--champagne);
+  font-weight: 400;
+}
+
+.site-nav {
+  display: flex;
+  align-items: center;
+  gap: 32px;
+  font-size: 11px;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--ink-muted-dark);
+}
+
+.site-nav a {
+  transition: color 0.25s var(--ease);
+}
+
+.site-nav a:hover {
+  color: var(--ink-white);
+}
+
+.header-actions {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 13px 26px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  border: 1px solid transparent;
+  transition: transform 0.28s var(--ease), background 0.28s var(--ease), color 0.28s var(--ease), border-color 0.28s var(--ease);
+}
+
+.btn:hover {
+  transform: translateY(-1px);
+}
+
+.btn-alabaster {
+  background: var(--bg-alabaster);
+  color: var(--bg-obsidian);
+}
+
+.btn-alabaster:hover {
+  background: var(--ink-white);
+}
+
+.btn-obsidian {
+  background: var(--bg-obsidian);
+  color: var(--ink-alabaster);
+}
+
+.btn-obsidian:hover {
+  background: #1f1e1d;
+}
+
+.btn-outline-light {
+  background: transparent;
+  border-color: var(--line-dark-strong);
+  color: var(--ink-alabaster);
+}
+
+.btn-outline-light:hover {
+  border-color: var(--ink-white);
+  color: var(--ink-white);
+}
+
+.btn-sm {
+  padding: 10px 20px;
+  font-size: 10.5px;
+}
+
+.menu-trigger {
+  display: none;
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  border: 1px solid var(--line-dark-strong);
+  background: transparent;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.menu-trigger span {
+  width: 16px;
+  height: 1px;
+  background: var(--ink-white);
+}
+
+.mobile-drawer {
+  position: fixed;
+  inset: 0;
+  z-index: 200;
+  background: var(--bg-obsidian);
+  padding: 28px 28px 36px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.mobile-drawer[hidden] {
+  display: none;
+}
+
+.mobile-drawer-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.mobile-nav {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.mobile-nav a {
+  font-family: var(--font-display);
+  font-size: 38px;
+  font-weight: 400;
+  border-bottom: 1px solid var(--line-dark);
+  padding-bottom: 8px;
+}
+
+/* ==========================================================================
+   3. ACT I: VISUAL DESIRE MONUMENT HERO (Maria Fairuzy Upgraded + φ = 1.618)
+   ========================================================================== */
+
+.hero {
+  position: relative;
+  min-height: 100svh;
+  background: var(--bg-obsidian);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  overflow: hidden;
+  padding: 104px 0 42px;
+}
+
+/* Architectural Golden Ratio Hairlines (61.8% vertical & 38.2% horizon) */
+.golden-grid-overlay {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.golden-line-v {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 61.8%;
+  width: 1px;
+  background: linear-gradient(180deg, transparent 0%, rgba(200, 182, 158, 0.14) 24%, rgba(200, 182, 158, 0.14) 76%, transparent 100%);
+}
+
+.golden-line-h {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 61.8%;
+  height: 1px;
+  background: linear-gradient(90deg, transparent 0%, rgba(200, 182, 158, 0.12) 22%, rgba(200, 182, 158, 0.12) 78%, transparent 100%);
+}
+
+.hero-portrait-wrap {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.hero-portrait {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 22%;
+  opacity: 0.94;
+}
+
+.hero-vignette {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(circle at 50% 38%, rgba(10, 10, 10, 0) 24%, rgba(10, 10, 10, 0.72) 78%, rgba(10, 10, 10, 0.96) 100%),
+    linear-gradient(180deg, rgba(10, 10, 10, 0.56) 0%, rgba(10, 10, 10, 0.04) 30%, rgba(10, 10, 10, 0.25) 64%, rgba(10, 10, 10, 0.94) 100%);
+}
+
+.hero-content {
+  position: relative;
+  z-index: 2;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 40px;
+}
+
+.hero-meta-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 10.5px;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+  color: var(--champagne);
+}
+
+.hero-star-mark {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.hero-monument-band {
+  margin: auto 0;
+  padding: 24px 0;
+}
+
+.hero-monument {
+  margin: 0;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: baseline;
+  font-family: var(--font-display);
+  font-size: var(--fs-hero);
+  font-weight: 400;
+  line-height: 0.92;
+  letter-spacing: 0.02em;
+  color: var(--ink-white);
+}
+
+.hero-line-left {
+  justify-self: start;
+}
+
+.hero-line-right {
+  justify-self: end;
+  color: var(--ink-alabaster);
+}
+
+.hero-line-right em {
+  font-style: italic;
+  font-weight: 400;
+}
+
+.hero-bottom {
+  display: grid;
+  grid-template-columns: 1.618fr 1fr;
+  gap: 48px;
+  align-items: end;
+  padding-top: 28px;
+  border-top: 1px solid var(--line-dark);
+}
+
+.hero-lead {
+  margin: 0 0 22px;
+  max-width: 520px;
+  font-size: 15px;
+  font-weight: 300;
+  line-height: 1.7;
+  color: rgba(245, 242, 236, 0.84);
+}
+
+.hero-cta-row {
+  display: flex;
+  align-items: center;
+  gap: 22px;
+  flex-wrap: wrap;
+}
+
+.hero-text-link {
+  font-size: 11px;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--champagne);
+  border-bottom: 1px solid rgba(200, 182, 158, 0.45);
+  padding-bottom: 4px;
+  transition: color 0.25s var(--ease), border-color 0.25s var(--ease);
+}
+
+.hero-text-link:hover {
+  color: var(--ink-white);
+  border-color: var(--ink-white);
+}
+
+.hero-rhythm {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.rhythm-item {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.rhythm-value {
+  font-family: var(--font-display);
+  font-size: 26px;
+  font-weight: 400;
+  line-height: 1.05;
+  color: var(--ink-white);
+}
+
+.rhythm-caption {
+  font-size: 11px;
+  font-weight: 400;
+  color: var(--ink-muted-dark);
+  line-height: 1.4;
+}
+
+/* ==========================================================================
+   4. SHARED EDITORIAL SECTIONS
+   ========================================================================== */
+
+.section {
+  padding: 112px 0;
+}
+
+.section-alabaster {
+  background: var(--bg-alabaster);
+  color: var(--ink-obsidian);
+}
+
+.section-obsidian {
+  background: var(--bg-obsidian);
+  color: var(--ink-alabaster);
+}
+
+.eyebrow {
+  display: inline-block;
+  font-size: 10.5px;
+  font-weight: 500;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: var(--champagne);
+  margin-bottom: 16px;
+}
+
+.section-alabaster .eyebrow {
+  color: #877156;
+}
+
+.section-title {
+  margin: 0 0 20px;
+  font-family: var(--font-display);
+  font-size: var(--fs-h2);
+  font-weight: 400;
+  line-height: 1.04;
+  letter-spacing: -0.01em;
+}
+
+.section-title em {
+  font-style: italic;
+}
+
+.section-lead {
+  margin: 0;
+  font-size: 15.5px;
+  font-weight: 300;
+  line-height: 1.75;
+  max-width: 540px;
+  color: var(--ink-muted-dark);
+}
+
+.section-alabaster .section-lead {
+  color: var(--ink-secondary-light);
+}
+
+.reveal {
+  opacity: 0;
+  transform: translateY(18px);
+  transition: opacity 0.65s var(--ease), transform 0.65s var(--ease);
+}
+
+.reveal.is-in {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* ==========================================================================
+   5. ACT II: ASSINATURA MELISSA DIAS (Alabaster · Golden Ratio 1.618fr : 1fr)
+   ========================================================================== */
+
+.signature-grid {
+  display: grid;
+  grid-template-columns: 1.618fr 1fr;
+  gap: 64px;
+  align-items: center;
+}
+
+.signature-media-pair {
+  display: grid;
+  grid-template-columns: 1.15fr 0.85fr;
+  gap: 18px;
+  align-items: stretch;
+}
+
+.media-frame {
+  position: relative;
+  overflow: hidden;
+  border-radius: 4px;
+  background: #141414;
+}
+
+.media-frame img,
+.media-frame video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.media-frame.tall {
+  aspect-ratio: 4 / 5;
+}
+
+.media-frame.side {
+  aspect-ratio: 3 / 4.6;
+}
+
+.media-caption {
+  position: absolute;
+  left: 14px;
+  bottom: 14px;
+  background: rgba(10, 10, 10, 0.78);
+  backdrop-filter: blur(8px);
+  color: var(--ink-alabaster);
+  padding: 6px 12px;
+  font-size: 10px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+}
+
+.signature-stats {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 24px;
+  margin-top: 34px;
+  padding-top: 28px;
+  border-top: 1px solid var(--line-light);
+}
+
+.stat-val {
+  display: block;
+  font-family: var(--font-display);
+  font-size: 38px;
+  line-height: 1;
+  color: var(--ink-obsidian);
+  margin-bottom: 6px;
+}
+
+.stat-lbl {
+  font-size: 12px;
+  color: var(--ink-secondary-light);
+}
+
+/* ==========================================================================
+   6. ACT III: SERVIÇOS & CONSTRUTOR DE RITUAL (Obsidian · 1.618fr : 1fr)
+   ========================================================================== */
+
+.ritual-grid {
+  display: grid;
+  grid-template-columns: 1.618fr 1fr;
+  gap: 56px;
+  align-items: start;
+  margin-top: 48px;
+}
+
+.service-list {
+  border-top: 1px solid var(--line-dark);
+}
+
+.service-item {
+  width: 100%;
+  background: transparent;
+  border: 0;
+  border-bottom: 1px solid var(--line-dark);
+  padding: 26px 4px;
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 20px;
+  align-items: center;
+  text-align: left;
+  transition: background 0.25s var(--ease), padding-left 0.25s var(--ease);
+}
+
+.service-item:hover {
+  background: rgba(255, 255, 255, 0.025);
+  padding-left: 12px;
+}
+
+.service-item.is-selected {
+  background: rgba(200, 182, 158, 0.08);
+  padding-left: 14px;
+}
+
+.service-cat {
+  display: block;
+  font-size: 10px;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: var(--champagne);
+  margin-bottom: 6px;
+}
+
+.service-name {
+  display: block;
+  font-family: var(--font-display);
+  font-size: 30px;
+  font-weight: 400;
+  line-height: 1.1;
+  color: var(--ink-white);
+  margin-bottom: 6px;
+}
+
+.service-desc {
+  display: block;
+  font-size: 13.5px;
+  font-weight: 300;
+  color: var(--ink-muted-dark);
+  max-width: 540px;
+}
+
+.service-toggle {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  border: 1px solid var(--line-dark-strong);
+  display: grid;
+  place-items: center;
+  font-size: 18px;
+  color: var(--champagne);
+  transition: background 0.25s var(--ease), color 0.25s var(--ease), border-color 0.25s var(--ease);
+}
+
+.service-item.is-selected .service-toggle {
+  background: var(--bg-alabaster);
+  border-color: var(--bg-alabaster);
+  color: var(--bg-obsidian);
+}
+
+.concierge-panel {
+  position: sticky;
+  top: 104px;
+  background: var(--bg-surface);
+  border: 1px solid var(--line-dark);
+  border-radius: 6px;
+  padding: 34px 30px;
+}
+
+.concierge-title {
+  margin: 0 0 8px;
+  font-family: var(--font-display);
+  font-size: 32px;
+  font-weight: 400;
+  color: var(--ink-white);
+}
+
+.concierge-sub {
+  margin: 0 0 22px;
+  font-size: 13px;
+  font-weight: 300;
+  color: var(--ink-muted-dark);
+}
+
+.selected-list {
+  list-style: none;
+  margin: 0 0 24px;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.selected-list li {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 10px 14px;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid var(--line-dark);
+  font-size: 13px;
+  color: var(--ink-alabaster);
+}
+
+.concierge-field {
+  margin-bottom: 16px;
+}
+
+.concierge-field label {
+  display: block;
+  font-size: 10px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--champagne);
+  margin-bottom: 6px;
+}
+
+.concierge-field input,
+.concierge-field select {
+  width: 100%;
+  padding: 12px 14px;
+  background: var(--bg-obsidian);
+  border: 1px solid var(--line-dark-strong);
+  color: var(--ink-white);
+  font-family: var(--font-sans);
+  font-size: 13.5px;
+  border-radius: 4px;
+}
+
+.concierge-note {
+  margin: 14px 0 0;
+  font-size: 11.5px;
+  color: var(--ink-muted-dark);
+  text-align: center;
+}
+
+/* ==========================================================================
+   7. ACT IV: MEL BEAUTY ACADEMY · WORKSHOPS (Alabaster · 1fr : 1.618fr)
+   ========================================================================== */
+
+.academy-grid {
+  display: grid;
+  grid-template-columns: 1fr 1.618fr;
+  gap: 64px;
+  align-items: center;
+}
+
+.academy-portrait {
+  position: relative;
+  border-radius: 4px;
+  overflow: hidden;
+  aspect-ratio: 4 / 5;
+  background: #e5dfd5;
+}
+
+.academy-portrait img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center top;
+}
+
+.academy-pillars {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+  margin: 28px 0 32px;
+}
+
+.pillar-card {
+  padding: 22px;
+  background: var(--bg-pure);
+  border: 1px solid var(--line-light);
+  border-radius: 4px;
+}
+
+.pillar-card h3 {
+  margin: 0 0 6px;
+  font-family: var(--font-display);
+  font-size: 24px;
+  font-weight: 500;
+  color: var(--ink-obsidian);
+}
+
+.pillar-card p {
+  margin: 0;
+  font-size: 13px;
+  color: var(--ink-secondary-light);
+  line-height: 1.6;
+}
+
+/* ==========================================================================
+   8. ACT V: 5,0 ★ GOOGLE REVIEWS (Obsidian)
+   ========================================================================== */
+
+.reviews-head {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 32px;
+  flex-wrap: wrap;
+  margin-bottom: 52px;
+}
+
+.rating-monument {
+  display: flex;
+  align-items: baseline;
+  gap: 16px;
+}
+
+.rating-big {
+  font-family: var(--font-display);
+  font-size: 76px;
+  line-height: 0.9;
+  color: var(--ink-white);
+}
+
+.rating-meta {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.rating-stars {
+  color: var(--champagne);
+  letter-spacing: 0.18em;
+  font-size: 15px;
+}
+
+.rating-count {
+  font-size: 12px;
+  color: var(--ink-muted-dark);
+}
+
+.reviews-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 24px;
+}
+
+.review-card {
+  padding: 32px 28px;
+  background: var(--bg-surface);
+  border: 1px solid var(--line-dark);
+  border-radius: 4px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 24px;
+}
+
+.review-quote {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 21px;
+  font-style: italic;
+  line-height: 1.48;
+  color: var(--ink-alabaster);
+}
+
+.review-author {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-top: 16px;
+  border-top: 1px solid var(--line-dark);
+  font-size: 12px;
+}
+
+.review-author strong {
+  font-weight: 500;
+  color: var(--ink-white);
+  letter-spacing: 0.06em;
+}
+
+.review-author span {
+  color: var(--champagne);
+  font-size: 11px;
+}
+
+/* ==========================================================================
+   9. ACT VI: STUDIO LOCATION & FOOTER (Póvoa de Lanhoso · Organic Seal)
+   ========================================================================== */
+
+.location-grid {
+  display: grid;
+  grid-template-columns: 1.618fr 1fr;
+  gap: 48px;
+  align-items: end;
+}
+
+.location-facts {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 24px;
+  margin-top: 32px;
+  padding-top: 28px;
+  border-top: 1px solid var(--line-light);
+}
+
+.fact-k {
+  display: block;
+  font-size: 10px;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: #877156;
+  margin-bottom: 6px;
+}
+
+.fact-v {
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--ink-obsidian);
+  line-height: 1.5;
+}
+
+.location-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.site-footer {
+  background: var(--bg-obsidian);
+  color: var(--ink-muted-dark);
+  border-top: 1px solid var(--line-dark);
+  padding: 56px 0 36px;
+}
+
+.footer-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 24px;
+  flex-wrap: wrap;
+  padding-bottom: 32px;
+  border-bottom: 1px solid var(--line-dark);
+}
+
+.footer-links {
+  display: flex;
+  gap: 26px;
+  font-size: 11px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+}
+
+.footer-links a:hover {
+  color: var(--ink-white);
+}
+
+.footer-bottom {
+  padding-top: 24px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  flex-wrap: wrap;
+  font-size: 12px;
+}
+
+.organic-seal {
+  color: var(--ink-muted-dark);
+}
+
+.organic-seal strong {
+  color: var(--ink-white);
+  font-weight: 500;
+}
+
+.organic-seal:hover strong {
+  color: var(--champagne);
+}
+
+/* ==========================================================================
+   RESPONSIVE (Tablet & Mobile 390px)
+   ========================================================================== */
+
+@media (max-width: 1024px) {
+  .site-nav,
+  .header-actions .btn-sm {
+    display: none;
+  }
+  .menu-trigger {
+    display: inline-flex;
+  }
+  .hero-bottom,
+  .signature-grid,
+  .ritual-grid,
+  .academy-grid,
+  .reviews-grid,
+  .location-grid {
+    grid-template-columns: 1fr;
+  }
+  .concierge-panel {
+    position: static;
+  }
+}
+
+@media (max-width: 720px) {
+  .container {
+    padding: 0 22px;
+  }
+  .section {
+    padding: 76px 0;
+  }
+  .hero {
+    padding: 96px 0 32px;
+  }
+  .hero-monument {
+    grid-template-columns: 1fr;
+    gap: 6px;
+    font-size: clamp(3.1rem, 15vw, 4.4rem);
+  }
+  .hero-line-right {
+    justify-self: start;
+  }
+  .hero-rhythm,
+  .signature-media-pair,
+  .academy-pillars,
+  .location-facts {
+    grid-template-columns: 1fr;
+  }
+  .golden-line-v,
+  .golden-line-h {
+    display: none;
+  }
+  .hero-vignette {
+    background: linear-gradient(180deg, rgba(10, 10, 10, 0.65) 0%, rgba(10, 10, 10, 0.28) 34%, rgba(10, 10, 10, 0.84) 72%, rgba(10, 10, 10, 0.98) 100%);
+  }
+}

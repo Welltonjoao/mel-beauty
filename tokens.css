@@ -1,0 +1,49 @@
+/* ==========================================================================
+   MEL BEAUTY — Melissa Dias | Design Tokens (Proporção Áurea φ = 1.618)
+   Paleta única e definitiva (Obsidian & Alabaster Haute-Couture).
+   ========================================================================== */
+
+:root {
+  --phi: 1.618;
+
+  /* Superfícies */
+  --bg-obsidian: #0a0a0a;
+  --bg-surface: #131313;
+  --bg-surface-2: #1a1918;
+  --bg-alabaster: #f5f2ec;
+  --bg-alabaster-2: #ebe6dc;
+  --bg-pure: #ffffff;
+
+  /* Tipografia & Tinta */
+  --ink-white: #ffffff;
+  --ink-alabaster: #f5f2ec;
+  --ink-muted-dark: rgba(245, 242, 236, 0.62);
+  --ink-faint-dark: rgba(245, 242, 236, 0.36);
+
+  --ink-obsidian: #0f0e0d;
+  --ink-secondary-light: #4e4a44;
+  --ink-muted-light: #7c766d;
+
+  /* Acento Champagne Silencioso */
+  --champagne: #c8b69e;
+  --champagne-soft: rgba(200, 182, 158, 0.16);
+  --line-dark: rgba(255, 255, 255, 0.12);
+  --line-dark-strong: rgba(255, 255, 255, 0.24);
+  --line-light: rgba(15, 14, 13, 0.12);
+  --line-light-strong: rgba(15, 14, 13, 0.24);
+
+  /* Famílias Tipográficas */
+  --font-display: 'Bodoni Moda', Georgia, 'Times New Roman', serif;
+  --font-sans: 'Montserrat', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+
+  /* Escala Áurea */
+  --fs-body: 15.5px;
+  --fs-sub: 25px;
+  --fs-h3: 40px;
+  --fs-h2: clamp(2.35rem, 4.2vw, 4.25rem);
+  --fs-hero: clamp(3.6rem, 8.6vw, 7.6rem);
+
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --container: 1260px;
+}
